@@ -1,5 +1,21 @@
 # 3DLibreCAD
 
-Proyecto independiente de CAD 3D paramétrico, con el objetivo de ser gratuito, de código abierto y local, desarrollado en Rust con OpenCascade.
+CAD 3D paramétrico independiente, gratuito, de código abierto y local, desarrollado en Rust con OpenCascade.
 
-Estado: preparación inicial. Todavía no hay una versión funcional ni una licencia definitiva aprobada.
+Estado: fase 0, preparación. No hay todavía una aplicación CAD funcional. El núcleo inicial permite crear y consultar documentos independientes en memoria.
+
+## Compilación inicial
+Requiere Rust 1.85.1 (fijado en `rust-toolchain.toml`). Desde la raíz:
+```sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo build --workspace --locked
+```
+
+Linux x86-64 es el primer objetivo de CI; otras plataformas, interfaz gráfica, OCCT, plugins, SDK, MCP y CLI aún no están verificados.
+
+## Licencias
+Código propio de aplicación y plugins oficiales: [MPL-2.0](https://mozilla.org/MPL/2.0/).
+Futuro SDK público: MIT OR Apache-2.0.
+Ver [inventario](docs/licenses.md) y [seguimiento](TASKS.md).
