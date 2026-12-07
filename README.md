@@ -19,7 +19,7 @@ cargo test --workspace --locked
 cargo build --workspace --locked
 ```
 
-Linux x86-64 es el primer entorno verificado por CI. El núcleo y la prueba OCCT pasaron nueve pruebas en [CI #4](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47887878524). Otras plataformas, interfaz gráfica, plugins, SDK, MCP y CLI aún no están verificados.
+Linux x86-64 es el primer entorno verificado por CI. El núcleo y la prueba OCCT pasaron 12 pruebas en [CI #21](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47898274786). La ventana experimental se probó en Linux virtual; otras plataformas, plugins, SDK, MCP y CLI aún no están verificados.
 
 ## Licencias
 Código propio de aplicación y plugins oficiales: [MPL-2.0](LICENSE).
@@ -30,4 +30,8 @@ Ver [inventario](docs/licenses.md) y [seguimiento](TASKS.md).
 
 `librecad3d-geometry` construye una caja B-rep con Open CASCADE Technology, comprueba su validez y calcula volumen mediante OCCT. No conserva sólidos ni expone una herramienta de producto. La ejecución se verifica en CI. Ver [ADR 0001](docs/adr/0001-occt-probe.md).
 
-Prueba de triangulación experimental en `box_triangles_mm`: doce triángulos de una caja OCCT, coordenadas en mm y orientación exterior. CI pendiente; no es un visor ni un formato persistente. La B-rep se crea y valida antes de triangular; no se reconstruye a partir de la malla.
+Prueba de triangulación experimental en `box_triangles_mm`: doce triángulos de una caja OCCT, coordenadas en mm y orientación exterior. Verificada en [CI #14](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47891482235), 12/12 pruebas; no es un formato persistente. La B-rep se crea y valida antes de triangular; no se reconstruye a partir de la malla.
+
+## Ventana experimental (rama de prueba)
+
+`probes/viewport` evalúa egui/eframe 0.31.1 con wgpu, proyectando la malla OCCT de una caja convexa. Arrastrar para girar, clic para elegir triángulo y Esc para salir. El ensayo abrió una ventana virtual con Vulkan por software y superó clic, arrastre y cierre en [CI #17](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47895000557). No es un visor CAD completo. El lockfile generado se conserva; CI --locked exitosa en [CI #19](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47896821711). Inventario preliminar Linux revisado; CI #21 verificó escalado 100/150 %, redimensionado a 640x480 y píxeles de malla y selección. No hay validación en GPU física ni auditoría completa para redistribución. Ver `docs/adr/0003-viewport-window.md`.

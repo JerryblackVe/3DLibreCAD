@@ -1,6 +1,6 @@
 # ADR 0002 — Prueba de triangulación para el visor
 
-Estado: pendiente de CI. Se añade BRepMesh_IncrementalMesh al puente OCCT, con deflexión lineal absoluta 0.01 mm, angular 0.5 rad, sin paralelismo interno. Se aplica TopLoc_Location y se invierte la orientación de caras REVERSED. El límite de 12 triángulos corresponde exclusivamente a esta prueba de cajas; no es contrato general de geometría.
+Estado: prueba verificada en [CI #14](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47891482235), SHA 74b6119, 12 pruebas aprobadas; integrada en main 0589e13. Áreas 5200/5900 mm², volúmenes 24000/30000 mm³. Se añade BRepMesh_IncrementalMesh al puente OCCT, con deflexión lineal absoluta 0.01 mm, angular 0.5 rad, sin paralelismo interno. Se aplica TopLoc_Location y se invierte la orientación de caras REVERSED. El límite de 12 triángulos corresponde exclusivamente a esta prueba de cajas; no es contrato general de geometría.
 
 Se valida el sólido antes de triangular. El puente comprueba punteros, capacidad, índices, finitud y cantidad de triángulos; devuelve errores sin exponer memoria nativa. Rust serializa las llamadas con el mismo mutex de la prueba de volumen. Un resultado parcial se descarta si la llamada falla.
 

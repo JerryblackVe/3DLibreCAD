@@ -14,9 +14,9 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0, Node 24
         with:
           persist-credentials: false
       - name: Toolchain
@@ -38,3 +38,26 @@ jobs:
         run: cargo test --workspace --locked -- --nocapture
       - name: Build
         run: cargo build --workspace --locked
+      - name: Viewport dependencies
+        run: sudo apt-get install -y --no-install-recommends xvfb xauth xdotool mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0 imagemagick python3-pil
+      - name: Viewport dependency license inventory
+        run: |
+          cargo metadata --manifest-path probes/viewport/Cargo.toml --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu > "$RUNNER_TEMP/viewport-metadata.json"
+          python3 - "$RUNNER_TEMP/viewport-metadata.json" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("VIEWPORT_LICENSES_BEGIN")
+          for package in sorted(data["packages"], key=lambda p: (p["name"], p["version"])):
+              print(f'{package["name"]}\t{package["version"]}\t{package["license"] or "NO SPDX EXPRESSION"}\t{package["license_file"] or "-"}')
+          print("VIEWPORT_LICENSES_END")
+          PY
+      - name: Viewport format
+        run: cargo fmt --manifest-path probes/viewport/Cargo.toml -- --check
+      - name: Viewport lint
+        run: cargo clippy --manifest-path probes/viewport/Cargo.toml --all-targets --locked -- -D warnings
+      - name: Viewport build
+        run: cargo build --manifest-path probes/viewport/Cargo.toml --locked
+      - name: Viewport smoke test 100 percent
+        run: timeout 120s xvfb-run -a -s "-screen 0 1600x1200x24" bash probes/viewport/smoke.sh 1.00
+      - name: Viewport smoke test 150 percent
+        run: timeout 120s xvfb-run -a -s "-screen 0 1600x1200x24" bash probes/viewport/smoke.sh 1.50
