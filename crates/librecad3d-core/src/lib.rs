@@ -5,9 +5,22 @@
 
 use std::collections::BTreeMap;
 
+pub mod tools;
+
 /// Session-local identifier. Not yet a persistent identifier.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct DocumentId(u64);
+
+impl DocumentId {
+    /// Identifier in the current session only.
+    pub fn from_session_value(value: u64) -> Self {
+        Self(value)
+    }
+
+    pub fn session_value(self) -> u64 {
+        self.0
+    }
+}
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum DocumentError {

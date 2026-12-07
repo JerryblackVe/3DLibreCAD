@@ -8,7 +8,7 @@ Decisión aprobada: aplicación y plugins oficiales MPL-2.0; SDK público MIT OR
 | Futuro SDK | MIT OR Apache-2.0 | Aún no implementado |
 | OpenCascade | LGPL-2.1 con excepción OCCT | Prueba con paquetes Ubuntu Noble 7.6.3; enlace dinámico; versión instalada se registra en CI. Avisos completos y obligaciones de distribución pendientes. |
 | librecad3d-geometry | MPL-2.0 | Puente C++ propio mínimo y envoltorio Rust; usa OCCT |
-| actions/checkout | MIT | Herramienta de CI, no distribuida con el producto; checkout v5.0.0 fijado por SHA; CI de actualización pendiente |
+| actions/checkout | MIT | Herramienta de CI, no distribuida con el producto; checkout v5.0.0 fijado por SHA; CI #24 exitosa |
 
 Textos oficiales: [MPL-2.0](https://mozilla.org/MPL/2.0/), [MIT](https://spdx.org/licenses/MIT.html), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), [OCCT](https://github.com/Open-Cascade-SAS/OCCT/blob/master/dox/license.md).
 
