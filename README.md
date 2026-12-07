@@ -30,4 +30,8 @@ Ver [inventario](docs/licenses.md) y [seguimiento](TASKS.md).
 
 `librecad3d-geometry` construye una caja B-rep con Open CASCADE Technology, comprueba su validez y calcula volumen mediante OCCT. No conserva sólidos ni expone una herramienta de producto. La ejecución se verifica en CI. Ver [ADR 0001](docs/adr/0001-occt-probe.md).
 
-Prueba de triangulación experimental en `box_triangles_mm`: doce triángulos de una caja OCCT, coordenadas en mm y orientación exterior. CI pendiente; no es un visor ni un formato persistente. La B-rep se crea y valida antes de triangular; no se reconstruye a partir de la malla.
+Prueba de triangulación experimental en `box_triangles_mm`: doce triángulos de una caja OCCT, coordenadas en mm y orientación exterior. Verificada en [CI #14](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47891482235), 12/12 pruebas; no es un formato persistente. La B-rep se crea y valida antes de triangular; no se reconstruye a partir de la malla.
+
+## Ventana experimental (rama de prueba)
+
+`probes/viewport` evalúa egui/eframe 0.31.1 con wgpu, proyectando la malla OCCT de una caja convexa. Arrastrar para girar, clic para elegir triángulo y Esc para salir. El ensayo aún no está verificado; no es un visor CAD completo. Ver `docs/adr/0003-viewport-window.md`.

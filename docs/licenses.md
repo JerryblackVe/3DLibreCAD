@@ -15,3 +15,10 @@ Textos oficiales: [MPL-2.0](https://mozilla.org/MPL/2.0/), [MIT](https://spdx.or
 El código propio lleva identificador SPDX MPL-2.0; el texto estándar completo está en [LICENSE](../LICENSE), obtenido de SPDX license-list-data, blob ee6256cdb62a765749a71aae3abea32884301cd1. El Exhibit B es parte del texto estándar, no un aviso adoptado por este proyecto. El SDK aún no existe. Antes de empaquetar, incluir los textos y avisos completos de las licencias aplicables y verificar las obligaciones de redistribución. No se distribuye OCCT en esta etapa. No se ha realizado una auditoría legal completa.
 
 Este software utiliza Open CASCADE Technology, © OPEN CASCADE SAS. La excepción requiere aviso destacado y no elimina las obligaciones de LGPL 2.1 para ejecutables enlazados. En esta prueba se usan bibliotecas compartidas instaladas por el sistema; no se redistribuyen binarios de OCCT. Antes de distribuir, revisar avisos, textos, código fuente correspondiente y posibilidad de reemplazar las bibliotecas. Fuente de versión: https://packages.ubuntu.com/source/noble/opencascade ; licencia de la versión: https://sources.debian.org/src/opencascade/7.6.3%2Bdfsg1-7/debian/copyright/ . No es una auditoría definitiva.
+
+| Componente experimental | Licencia | Estado |
+| --- | --- | --- |
+| eframe/egui 0.31.1 | MIT OR Apache-2.0 | Candidato UI, revisión transitiva pendiente |
+| wgpu (transitivo) | MIT OR Apache-2.0 | Candidato gráfico; versión y árbol se fijarán con lockfile generado por Cargo |
+
+No distribuir la prueba gráfica hasta revisar el árbol completo de dependencias, licencias y avisos.

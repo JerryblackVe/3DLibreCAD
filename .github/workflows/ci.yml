@@ -14,7 +14,7 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -38,3 +38,23 @@ jobs:
         run: cargo test --workspace --locked -- --nocapture
       - name: Build
         run: cargo build --workspace --locked
+      - name: Viewport dependencies
+        run: sudo apt-get install -y --no-install-recommends xvfb xauth xdotool mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0
+      - name: Bootstrap viewport lockfile (experimental branch only)
+        env:
+          CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+        run: |
+          if [ ! -f probes/viewport/Cargo.lock ]; then
+            cargo generate-lockfile --manifest-path probes/viewport/Cargo.toml
+            echo VIEWPORT_LOCKFILE_BEGIN
+            cat probes/viewport/Cargo.lock
+            echo VIEWPORT_LOCKFILE_END
+          fi
+      - name: Viewport format
+        run: cargo fmt --manifest-path probes/viewport/Cargo.toml -- --check
+      - name: Viewport lint
+        run: cargo clippy --manifest-path probes/viewport/Cargo.toml --all-targets --locked -- -D warnings
+      - name: Viewport build
+        run: cargo build --manifest-path probes/viewport/Cargo.toml --locked
+      - name: Viewport mouse smoke test
+        run: timeout 120s xvfb-run -a -s "-screen 0 1024x768x24" bash probes/viewport/smoke.sh
