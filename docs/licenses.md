@@ -19,6 +19,8 @@ Este software utiliza Open CASCADE Technology, © OPEN CASCADE SAS. La excepció
 | Componente experimental | Licencia | Estado |
 | --- | --- | --- |
 | eframe/egui 0.31.1 | MIT OR Apache-2.0 | Candidato UI, revisión transitiva pendiente |
-| wgpu (transitivo) | MIT OR Apache-2.0 | Candidato gráfico; versión y árbol se fijarán con lockfile generado por Cargo |
+| wgpu (transitivo) | MIT OR Apache-2.0 | Candidato gráfico; versión y árbol fijados en probes/viewport/Cargo.lock generado por Cargo en CI #17; nueva comprobación pendiente |
 
 No distribuir la prueba gráfica hasta revisar el árbol completo de dependencias, licencias y avisos.
+
+El lockfile gráfico contiene 320 entradas de paquete (incluye destinos distintos de Linux). CI obtiene el inventario de licencias declarado por los paquetes mediante `cargo metadata --locked --filter-platform x86_64-unknown-linux-gnu`. Pendientes: revisión efectiva del inventario, licencias con archivos especiales, avisos, dependencias nativas y vulnerabilidades; no se afirma cumplimiento integral ni se distribuyen binarios.

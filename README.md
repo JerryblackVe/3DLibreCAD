@@ -34,4 +34,4 @@ Prueba de triangulación experimental en `box_triangles_mm`: doce triángulos de
 
 ## Ventana experimental (rama de prueba)
 
-`probes/viewport` evalúa egui/eframe 0.31.1 con wgpu, proyectando la malla OCCT de una caja convexa. Arrastrar para girar, clic para elegir triángulo y Esc para salir. El ensayo aún no está verificado; no es un visor CAD completo. Ver `docs/adr/0003-viewport-window.md`.
+`probes/viewport` evalúa egui/eframe 0.31.1 con wgpu, proyectando la malla OCCT de una caja convexa. Arrastrar para girar, clic para elegir triángulo y Esc para salir. El ensayo abrió una ventana virtual con Vulkan por software y superó clic, arrastre y cierre en [CI #17](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47895000557). No es un visor CAD completo. El lockfile generado se conserva; pendiente verificar nueva CI --locked y licencias transitivas. Ver `docs/adr/0003-viewport-window.md`.

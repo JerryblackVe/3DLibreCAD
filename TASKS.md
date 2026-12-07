@@ -17,4 +17,6 @@ CI verificada en Ubuntu 24.04 x86-64, Rust 1.85.1 y OCCT 7.6.3+dfsg1-7.1build1. 
 La prueba OCCT devuelve volumen y añade una malla temporal de caja (verificada en CI #14); no hay persistencia, geometría persistente, historial, SDK, plugins, CLI, MCP ni UI funcionales. IDs de documentos locales a una sesión.
 Próxima tarea tras validar la malla: visor real y selección. No fijar una UI sin pruebas. Mantener la revisión de licencias, seguridad y límites.
 
-P0-05b: ventana experimental independiente en probes/viewport, eframe 0.31.1/wgpu, proyección ortográfica de caja OCCT y selección de triángulo. CI inicial debe resolver el lockfile y verificar compilación/ventana; no fusionar sin lockfile, revisión de dependencias y ejecución bloqueada. No es visor definitivo.
+P0-05b: ventana experimental independiente en probes/viewport, eframe 0.31.1/wgpu, proyección ortográfica de caja OCCT y selección de triángulo. CI #17 verificó compilación y ventana virtual, Vulkan Mesa llvmpipe (CPU), clic, arrastre y cierre por Esc. Lockfile exacto recuperado de esa ejecución y añadido en esta rama. Pendiente nueva CI --locked, revisión del inventario transitivo, DPI, ventana pequeña, GPU física y selección CAD precisa. No fusionar hasta revisar dependencias y CI. No es visor definitivo.
+
+Evidencia inicial: https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47895000557 (SHA 7d59f93), 12 pruebas del núcleo y geometría; prueba gráfica exitosa. No se ha inspeccionado una captura de pantalla ni probado hardware físico.

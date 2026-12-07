@@ -40,16 +40,17 @@ jobs:
         run: cargo build --workspace --locked
       - name: Viewport dependencies
         run: sudo apt-get install -y --no-install-recommends xvfb xauth xdotool mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0
-      - name: Bootstrap viewport lockfile (experimental branch only)
-        env:
-          CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+      - name: Viewport dependency license inventory
         run: |
-          if [ ! -f probes/viewport/Cargo.lock ]; then
-            cargo generate-lockfile --manifest-path probes/viewport/Cargo.toml
-            echo VIEWPORT_LOCKFILE_BEGIN
-            cat probes/viewport/Cargo.lock
-            echo VIEWPORT_LOCKFILE_END
-          fi
+          cargo metadata --manifest-path probes/viewport/Cargo.toml --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu > "$RUNNER_TEMP/viewport-metadata.json"
+          python3 - "$RUNNER_TEMP/viewport-metadata.json" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("VIEWPORT_LICENSES_BEGIN")
+          for package in sorted(data["packages"], key=lambda p: (p["name"], p["version"])):
+              print(f'{package["name"]}\t{package["version"]}\t{package["license"] or "NO SPDX EXPRESSION"}\t{package["license_file"] or "-"}')
+          print("VIEWPORT_LICENSES_END")
+          PY
       - name: Viewport format
         run: cargo fmt --manifest-path probes/viewport/Cargo.toml -- --check
       - name: Viewport lint
