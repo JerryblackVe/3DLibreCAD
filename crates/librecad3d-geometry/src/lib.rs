@@ -153,9 +153,7 @@ mod tests {
         assert!((area - 2.0 * (x * y + x * z + y * z)).abs() < 1e-6);
         let exact_volume = box_volume_mm3(x, y, z).unwrap();
         assert!((signed_volume - exact_volume).abs() < 1e-6);
-        println!(
-            "OCCT mesh: 12 triangles, area={area} mm^2, signed volume={signed_volume} mm^3"
-        );
+        println!("OCCT mesh: 12 triangles, area={area} mm^2, signed volume={signed_volume} mm^3");
     }
 
     #[test]
