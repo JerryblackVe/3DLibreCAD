@@ -29,3 +29,5 @@ Ver [inventario](docs/licenses.md) y [seguimiento](TASKS.md).
 ## Prueba geométrica experimental
 
 `librecad3d-geometry` construye una caja B-rep con Open CASCADE Technology, comprueba su validez y calcula volumen mediante OCCT. No conserva sólidos ni expone una herramienta de producto. La ejecución se verifica en CI. Ver [ADR 0001](docs/adr/0001-occt-probe.md).
+
+Prueba de triangulación experimental en `box_triangles_mm`: doce triángulos de una caja OCCT, coordenadas en mm y orientación exterior. CI pendiente; no es un visor ni un formato persistente. La B-rep se crea y valida antes de triangular; no se reconstruye a partir de la malla.
