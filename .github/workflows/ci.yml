@@ -39,7 +39,7 @@ jobs:
       - name: Build
         run: cargo build --workspace --locked
       - name: Viewport dependencies
-        run: sudo apt-get install -y --no-install-recommends xvfb xauth xdotool mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0
+        run: sudo apt-get install -y --no-install-recommends xvfb xauth xdotool mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0 imagemagick python3-pil
       - name: Viewport dependency license inventory
         run: |
           cargo metadata --manifest-path probes/viewport/Cargo.toml --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu > "$RUNNER_TEMP/viewport-metadata.json"
@@ -57,5 +57,7 @@ jobs:
         run: cargo clippy --manifest-path probes/viewport/Cargo.toml --all-targets --locked -- -D warnings
       - name: Viewport build
         run: cargo build --manifest-path probes/viewport/Cargo.toml --locked
-      - name: Viewport mouse smoke test
-        run: timeout 120s xvfb-run -a -s "-screen 0 1024x768x24" bash probes/viewport/smoke.sh
+      - name: Viewport smoke test 100 percent
+        run: timeout 120s xvfb-run -a -s "-screen 0 1600x1200x24" bash probes/viewport/smoke.sh 1.00
+      - name: Viewport smoke test 150 percent
+        run: timeout 120s xvfb-run -a -s "-screen 0 1600x1200x24" bash probes/viewport/smoke.sh 1.50

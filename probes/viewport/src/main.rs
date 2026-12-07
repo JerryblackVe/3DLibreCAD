@@ -64,6 +64,7 @@ struct Probe {
     pitch: f32,
     selected: Option<usize>,
     ready: bool,
+    last_layout: Option<[i32; 4]>,
 }
 
 impl eframe::App for Probe {
@@ -80,6 +81,20 @@ impl eframe::App for Probe {
             let (response, painter) =
                 ui.allocate_painter(ui.available_size(), egui::Sense::click_and_drag());
             let rect = response.rect;
+            let scale = ctx.pixels_per_point();
+            let layout = [
+                (rect.width() * scale).round() as i32,
+                (rect.height() * scale).round() as i32,
+                (rect.center().x * scale).round() as i32,
+                (rect.center().y * scale).round() as i32,
+            ];
+            if self.last_layout != Some(layout) {
+                println!(
+                    "VIEWPORT_LAYOUT {scale:.2} {} {} {} {}",
+                    layout[0], layout[1], layout[2], layout[3]
+                );
+                self.last_layout = Some(layout);
+            }
             if response.dragged() {
                 let delta = response.drag_delta();
                 self.yaw = (self.yaw + delta.x * 0.01).rem_euclid(std::f32::consts::TAU);
@@ -148,6 +163,7 @@ fn main() -> eframe::Result {
                 pitch: -0.45,
                 selected: None,
                 ready: false,
+                last_layout: None,
             }))
         }),
     )
