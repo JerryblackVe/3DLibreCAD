@@ -1,5 +1,31 @@
 # 3DLibreCAD
 
-Proyecto independiente de CAD 3D paramétrico, con el objetivo de ser gratuito, de código abierto y local, desarrollado en Rust con OpenCascade.
+CAD 3D paramétrico independiente, gratuito, de código abierto y local, desarrollado en Rust con OpenCascade.
 
-Estado: preparación inicial. Todavía no hay una versión funcional ni una licencia definitiva aprobada.
+Estado: fase 0, preparación. No hay todavía una aplicación CAD funcional. El núcleo inicial permite crear y consultar documentos independientes en memoria.
+
+## Compilación inicial
+En Ubuntu 24.04 x86-64 instalar las bibliotecas de desarrollo OCCT del sistema:
+
+```sh
+sudo apt-get install libocct-foundation-dev libocct-modeling-data-dev libocct-modeling-algorithms-dev libocct-visualization-dev
+```
+
+Requiere Rust 1.85.1 (fijado en `rust-toolchain.toml`). Desde la raíz:
+```sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo build --workspace --locked
+```
+
+Linux x86-64 es el primer entorno verificado por CI. El núcleo y la prueba OCCT pasaron nueve pruebas en [CI #4](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47887878524). Otras plataformas, interfaz gráfica, plugins, SDK, MCP y CLI aún no están verificados.
+
+## Licencias
+Código propio de aplicación y plugins oficiales: [MPL-2.0](LICENSE).
+Futuro SDK público: MIT OR Apache-2.0.
+Ver [inventario](docs/licenses.md) y [seguimiento](TASKS.md).
+
+## Prueba geométrica experimental
+
+`librecad3d-geometry` construye una caja B-rep con Open CASCADE Technology, comprueba su validez y calcula volumen mediante OCCT. No conserva sólidos ni expone una herramienta de producto. La ejecución se verifica en CI. Ver [ADR 0001](docs/adr/0001-occt-probe.md).
