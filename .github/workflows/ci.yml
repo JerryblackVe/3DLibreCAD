@@ -24,11 +24,17 @@ jobs:
           rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
           rustc --version
           cargo --version
+      - name: OCCT development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libocct-foundation-dev libocct-modeling-data-dev libocct-modeling-algorithms-dev libocct-visualization-dev
+          dpkg-query -W 'libocct*'
+          c++ --version
       - name: Format
         run: cargo fmt --all -- --check
       - name: Lint
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Tests
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --locked -- --nocapture
       - name: Build
         run: cargo build --workspace --locked

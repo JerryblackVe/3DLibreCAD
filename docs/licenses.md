@@ -6,9 +6,12 @@ Decisión aprobada: aplicación y plugins oficiales MPL-2.0; SDK público MIT OR
 | --- | --- | --- |
 | librecad3d-core | MPL-2.0 | Código propio; sin dependencias externas Rust |
 | Futuro SDK | MIT OR Apache-2.0 | Aún no implementado |
-| OpenCascade | LGPL-2.1 con excepción OCCT | Previsto; versión, enlace, avisos y obligaciones de distribución pendientes |
+| OpenCascade | LGPL-2.1 con excepción OCCT | Prueba con paquetes Ubuntu Noble 7.6.3; enlace dinámico; versión instalada se registra en CI. Avisos completos y obligaciones de distribución pendientes. |
+| librecad3d-geometry | MPL-2.0 | Puente C++ propio mínimo y envoltorio Rust; usa OCCT |
 | actions/checkout | MIT | Herramienta de CI, no distribuida con el producto; fijada por SHA |
 
 Textos oficiales: [MPL-2.0](https://mozilla.org/MPL/2.0/), [MIT](https://spdx.org/licenses/MIT.html), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), [OCCT](https://github.com/Open-Cascade-SAS/OCCT/blob/master/dox/license.md).
 
 El código inicial lleva identificador SPDX MPL-2.0. Antes de empaquetar, incluir los textos y avisos completos de las licencias aplicables y verificar las obligaciones de redistribución. No se distribuye OCCT en esta etapa. No se ha realizado una auditoría legal completa.
+
+Este software utiliza Open CASCADE Technology, © OPEN CASCADE SAS. La excepción requiere aviso destacado y no elimina las obligaciones de LGPL 2.1 para ejecutables enlazados. En esta prueba se usan bibliotecas compartidas instaladas por el sistema; no se redistribuyen binarios de OCCT. Antes de distribuir, revisar avisos, textos, código fuente correspondiente y posibilidad de reemplazar las bibliotecas. Fuente de versión: https://packages.ubuntu.com/source/noble/opencascade ; licencia de la versión: https://sources.debian.org/src/opencascade/7.6.3%2Bdfsg1-7/debian/copyright/ . No es una auditoría definitiva.
