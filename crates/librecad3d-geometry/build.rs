@@ -29,6 +29,7 @@ fn main() {
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=librecad3d_occt_probe");
     for library in [
+        "TKMesh",
         "TKPrim",
         "TKTopAlgo",
         "TKBRep",
