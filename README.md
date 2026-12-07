@@ -19,10 +19,10 @@ cargo test --workspace --locked
 cargo build --workspace --locked
 ```
 
-Linux x86-64 es el primer objetivo de CI; otras plataformas, interfaz gráfica, prueba OCCT, plugins, SDK, MCP y CLI aún no están verificados.
+Linux x86-64 es el primer entorno verificado por CI. El núcleo y la prueba OCCT pasaron nueve pruebas en [CI #4](https://github.com/JerryblackVe/3DLibreCAD/actions/runs/47887878524). Otras plataformas, interfaz gráfica, plugins, SDK, MCP y CLI aún no están verificados.
 
 ## Licencias
-Código propio de aplicación y plugins oficiales: [MPL-2.0](https://mozilla.org/MPL/2.0/).
+Código propio de aplicación y plugins oficiales: [MPL-2.0](LICENSE).
 Futuro SDK público: MIT OR Apache-2.0.
 Ver [inventario](docs/licenses.md) y [seguimiento](TASKS.md).
 
