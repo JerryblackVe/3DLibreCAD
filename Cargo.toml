@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/librecad3d-core"]
+members = ["crates/librecad3d-core", "crates/librecad3d-geometry"]
 resolver = "2"
 
 [workspace.package]
